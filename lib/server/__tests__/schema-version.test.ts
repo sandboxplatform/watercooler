@@ -295,7 +295,7 @@ describe("a database holding what guests earned before they kept nothing", () =>
     // the rung before this one so the next open climbs it with them in.
     const before = new RoomStore(path);
     before.awardBadge("coop", "walked-in", "Coop");
-    before.mark("coop", "org:mettara");
+    before.mark("coop", "org:sandbox-erp");
     before.collectEgg("coop", "Coop", "jade", "coops-egg");
     before.close();
     const db = new DatabaseSync(path);
@@ -316,6 +316,29 @@ describe("a database holding what guests earned before they kept nothing", () =>
     expect(store.countMarks("guest:ann", "org:")).toBe(0);
     expect(store.countMarks("coop", "org:")).toBe(1);
     expect(store.eggTallies().map((t) => t.person)).toEqual(["coop"]);
+  });
+});
+
+/**
+ * The lab is gone, and a visit to it must not stand in for a building
+ * somebody has yet to walk into on the way to the badge for all of them.
+ */
+describe("a database holding visits to the lab", () => {
+  const FORGET_THE_LAB = MIGRATIONS.findIndex((m) => m.name === "forget the lab");
+
+  it("forgets the lab and keeps every other visit", () => {
+    const before = new RoomStore(path);
+    before.mark("coop", "org:mettara");
+    before.mark("coop", "org:sandbox-erp");
+    before.close();
+    const db = new DatabaseSync(path);
+    db.exec(`PRAGMA user_version = ${FORGET_THE_LAB}`);
+    db.close();
+
+    const store = open();
+
+    expect(versionOf(path)).toBe(SCHEMA_VERSION);
+    expect(store.countMarks("coop", "org:")).toBe(1);
   });
 });
 

@@ -8,12 +8,12 @@ The lobby machines, the basketball court, and the eggs. Moved out of CLAUDE.md s
 a single machine, and no two buildings hold the same game — so which game
 you are playing tells you where in the world you are:
 
-| Building        | Game       | Machine     |
-| --------------- | ---------- | ----------- |
-| Castle Atlantic | Ping pong  | The table   |
-| Sandbox ERP     | Pinball    | The machine |
-| Mettara         | Breakout   | A cabinet   |
-| Apeiron Media   | Oak Island | A cabinet   |
+| Building            | Game       | Machine     |
+| ------------------- | ---------- | ----------- |
+| Castle Atlantic     | Ping pong  | The table   |
+| Sandbox ERP         | Pinball    | The machine |
+| Homestar Operations | Breakout   | A cabinet   |
+| Apeiron Media       | Oak Island | A cabinet   |
 
 That is one field: `game` on the tenant (`lib/world/tenants.ts`), and a
 `Game` is a **game rather than a machine** — `"pong" | "pinball" |

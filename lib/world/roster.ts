@@ -141,8 +141,8 @@ export const RESIDENTS: readonly Resident[] = [
     id: "yash",
     name: "Yash",
     title: "Research",
-    org: "mettara",
-    home: "mettara",
+    org: "castle-atlantic",
+    home: "castle-atlantic",
     spriteKey: "character_yash",
   },
   {
@@ -180,7 +180,7 @@ export const RESIDENTS: readonly Resident[] = [
       paces: SUPPORT_POST.paces,
     },
     lines: {
-      onDuty: "I'm about to be hooked up to Mettara!",
+      onDuty: "Have you tried turning it off and on again?",
       away: "I just needed some fresh air!",
     },
   },

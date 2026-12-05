@@ -88,7 +88,7 @@ describe("the lift", () => {
       "Floor 3 · Operations",
     ]);
     expect(stops[1].names).toEqual(["Hunter"]);
-    expect(stops[2].names).toEqual(["Yoshi"]);
+    expect(stops[2].names).toEqual(["Yoshi", "Yash"]);
     // Nobody sits on the Operations floor; the boards are what it is for.
     expect(stops[3].names).toEqual([]);
     expect(stops.map((s) => s.here)).toEqual([true, false, false, false]);
@@ -129,7 +129,10 @@ describe("the lift", () => {
 describe("desks", () => {
   it("seat the people on Floor 1 and the agents on Floor 2, in order", () => {
     expect(occupantsOf(castle, PEOPLE_FLOOR)).toEqual([{ id: "hunter", name: "Hunter" }]);
-    expect(occupantsOf(castle, AGENTS_FLOOR)).toEqual([{ id: "yoshi", name: "Yoshi" }]);
+    expect(occupantsOf(castle, AGENTS_FLOOR)).toEqual([
+      { id: "yoshi", name: "Yoshi" },
+      { id: "yash", name: "Yash" },
+    ]);
     expect(occupantsOf(castle, { kind: "lobby" })).toEqual([]);
   });
 
@@ -197,9 +200,9 @@ describe("the top bar and the maps", () => {
     // desk in.
     expect(mapFileFor({ tenant: castle, floor: PEOPLE_FLOOR })).toBe("/maps/floor-cubicles-4.json");
     expect(mapFileFor({ tenant: castle, floor: AGENTS_FLOOR })).toBe("/maps/floor.json");
-    const mettara = tenantFor("mettara")!;
-    expect(peopleAt(mettara.slug)).toEqual([]);
-    expect(mapFileFor({ tenant: mettara, floor: PEOPLE_FLOOR })).toBe("/maps/floor.json");
+    const island = tenantFor("apeiron-media")!;
+    expect(peopleAt(island.slug)).toEqual([]);
+    expect(mapFileFor({ tenant: island, floor: PEOPLE_FLOOR })).toBe("/maps/floor.json");
   });
 
   /**
@@ -600,7 +603,7 @@ describe("how a lobby is furnished", () => {
     expect(furnished.map((t) => t.slug)).toEqual([
       "castle-atlantic",
       "sandbox-erp",
-      "mettara",
+      "homestar-operations",
       "apeiron-media",
     ]);
     for (const tenant of furnished) {
@@ -619,8 +622,8 @@ describe("how a lobby is furnished", () => {
   it("furnishes a lobby with one machine, whichever it is", () => {
     // An arcade game is a game like the other two, so it reaches
     // `buildOfficeSpec` the same way: nothing knows it is a cabinet.
-    const lab = TENANTS.find((t) => t.slug === "mettara")!;
-    expect(lobbyFurnishing(lab)).toEqual({ game: "breakout", helpDesk: undefined });
+    const ops = TENANTS.find((t) => t.slug === "homestar-operations")!;
+    expect(lobbyFurnishing(ops)).toEqual({ game: "breakout", helpDesk: undefined });
   });
 
   it("counts a lobby furnished by anything in it, not only by a game", () => {

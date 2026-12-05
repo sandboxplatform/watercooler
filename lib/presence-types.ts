@@ -109,11 +109,8 @@ export const MOVE_BUDGET_WINDOW_MS = MOVE_SEND_MS * 5;
 /**
  * How a resident appears on the wire: the id every roster knows them by.
  *
- * It lives here rather than beside the simulation that walks them because
- * the browser has to recognise one too — a fixture anchored to a person
- * (see lib/fixtures.ts) finds Doc by exactly this string — and the
- * simulation is server-only. The format is a wire fact, so it belongs with
- * the rest of the wire.
+ * The format is a wire fact, so it lives with the rest of the wire rather
+ * than beside the simulation that walks them.
  */
 export const residentPresenceId = (residentId: string) => `resident:${residentId}`;
 
@@ -303,21 +300,6 @@ export interface MeetingMessage {
   on: boolean;
 }
 
-/**
- * This browser has a resident's conversation open, or has shut it.
- *
- * One word, the resident's id, and the server takes it as a wish rather
- * than a fact: whether the sender may talk to them at all is the door's
- * answer, and whether they are standing beside them is the room's. While
- * both hold, the resident stays where they are — see
- * `lib/server/socket/features/conversations`.
- */
-export interface TalkMessage {
-  type: "talk";
-  /** Whose conversation is open; null once it is shut. */
-  to: string | null;
-}
-
 export type ClientMessage =
   | JoinMessage
   | MoveMessage
@@ -329,8 +311,7 @@ export type ClientMessage =
   | BasketballMessage
   | EggMessage
   | BlobMessage
-  | MeetingMessage
-  | TalkMessage;
+  | MeetingMessage;
 
 // ── Server → client ────────────────────────────────────
 
@@ -655,8 +636,7 @@ export function isClientMessage(value: unknown): value is ClientMessage {
     type === "basketball" ||
     type === "egg" ||
     type === "blob" ||
-    type === "meeting" ||
-    type === "talk"
+    type === "meeting"
   );
 }
 

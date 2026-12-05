@@ -9,9 +9,9 @@
  * **What comes back is numbers by building and nothing else.** Which Zoho
  * account a customer is, and which domains their people write in from, are
  * how a ticket is attributed — and both stay in `lib/server/customers.ts`,
- * for the reason the id of Doc's Mettara conversation does. That is also
- * why this is the one read of the desk nobody is asked the lift about: the
- * boxes stand on the public map, and a count is all a box says.
+ * which never reaches a browser. That is also why this is the one read of
+ * the desk nobody is asked the lift about: the boxes stand on the public
+ * map, and a count is all a box says.
  *
  *   GET /api/zoho/customers → the open count outside each building
  */

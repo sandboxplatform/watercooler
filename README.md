@@ -181,7 +181,6 @@ For that, configure sign-in (below) — it layers on top.
 - **Eggs to collect:** Michael the chicken drops one in the grass now and then when somebody startles him — six kinds, from an ordinary hen's egg to a rainbow one nobody can account for. Anybody out on the map can walk up and pocket it.
 - **A cubicle each:** Floor 1 of a building is a bank of cubicles, one per person who works there, with their name on the wall and a shelf of the eggs they have found. Walk the corridor and you can see who has the rainbow.
 - **Tickets on the map:** A mailbox outside each customer's building, with a bubble over it saying how many tickets they have open in Zoho. Walk past and you know who is waiting.
-- **Somebody to talk to:** Doc works the support desk, and he is the one person you walk up to and press E at. His conversation on Mettara opens in a window over the room.
 - **Workers at their desks:** Idle workers roam the office — whiteboards, printers, sofas, bookshelves — and the seat manager sets their names, roles and sprites.
 
 ## How it works
@@ -224,12 +223,12 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md). We're especially looking for people 
 Every lobby with something in its corner has exactly one machine, and no two
 buildings have the same game — so a game is a place you go to play it:
 
-| Walk into       | And the corner has            |
-| --------------- | ----------------------------- |
-| Castle Atlantic | a ping pong table             |
-| Sandbox ERP     | a pinball machine             |
-| Mettara         | an arcade cabinet: Breakout   |
-| Apeiron Media   | an arcade cabinet: Oak Island |
+| Walk into           | And the corner has            |
+| ------------------- | ----------------------------- |
+| Castle Atlantic     | a ping pong table             |
+| Sandbox ERP         | a pinball machine             |
+| Homestar Operations | an arcade cabinet: Breakout   |
+| Apeiron Media       | an arcade cabinet: Oak Island |
 
 Oak Island is the showpiece, and it is on the island: a top-down adventure
 across the island of the legend, screen by screen, with a shovel. Dig the
@@ -363,7 +362,7 @@ for is spotting the one shop with seventeen tickets waiting from across the
 green.
 
 Not every building has one, and not every customer does: four of the desk's
-customers have no premises in this world, and the stores and the lab that
+customers have no premises in this world, and the stores that
 nobody raises tickets against have a doorway and no mailbox.
 
 Which statuses count as "open" is `ZOHO_OPEN_STATUSES`; left unset it is the
@@ -562,37 +561,6 @@ than the whole desk; the panel lists the departments it can see.
 The refresh token is the valuable one, so it stays on the server: the
 browser asks this app, this app asks Zoho, and no credential reaches the
 page or a log.
-
-### Talking to Doc
-
-Doc works the support desk, and he is the one person in this world you can
-walk up to and press E at. Everything else that opens a panel is a thing —
-a board, a cabinet, a table. He is not, so his prompt follows him about:
-`Press E to talk to Doc`, over his head, whether he is pacing behind the
-support queue on Sandbox ERP's third floor or out on the plaza taking the
-air.
-
-Pressing it opens the conversation he is hooked up to on
-[Mettara](https://app.mettara.ai) — the Customer Success group chat — in a
-window over the room. It is Mettara's embed, signed in as you by a token
-the server asks Mettara for, so there is no second sign-in; nothing in the
-office reads a word of it, and the window is closed and the page goes with
-it, rather than being left running behind the office. While it is open he
-stops where he is and turns to you, and he stays there until you close it —
-he does not pace off down the counter or head out to the map mid-sentence,
-and anyone else in the room can see he is busy.
-
-Who is in it is answered per person, by the server: today that is Coop,
-Rob and Andrew, and it is the one group chat between the three of them
-rather than a conversation each. Walk up to Doc without it and he is a
-resident like any other — he says his line and goes back to work. He is
-the same for everybody until the server has Mettara's credentials,
-`METTARA_WORKSPACE_ID` and `METTARA_API_SECRET`, and the conversation,
-`METTARA_DOC_CHAT_URL` (its address in Mettara's embed,
-`https://app.mettara.ai/embed/convo/<id>`) and `METTARA_DOC_EMBED_ID`;
-and for any one of the three until it has the address their Mettara
-account is under: `METTARA_EMAIL_COOP`, `METTARA_EMAIL_ROB`,
-`METTARA_EMAIL_ANDREW`.
 
 ### Playing together
 

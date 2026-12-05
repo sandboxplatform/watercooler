@@ -31,8 +31,7 @@ building moves.
 exist.** `lib/world/mailboxes.ts` is read by the scene, so everything in it
 ships in the bundle to every visitor — and what attributes a ticket is the
 Zoho account id and the domains that customer's people write in from. Those
-stay in `lib/server/customers.ts`, exactly as the id of Doc's Mettara
-conversation does, and the map's half is the two facts it actually needs:
+stay in `lib/server/customers.ts`, which never reaches a browser, and the map's half is the two facts it actually needs:
 which building, and what the desk calls them. `customers.test.ts` holds the
 two to agreeing about both, and to agreeing with the record they are written
 from — `data/customer_domains.json`, which is where somebody writes a new
@@ -102,9 +101,9 @@ right-hand one, except at Castle Atlantic, whose right-hand corner is the
 plaza's top-left one — `scenery.test.ts` is what found that, and a prop on
 the busiest slabs in the world is a thing everybody walks round for ever.
 
-**Six of ten, and five buildings with no box.** Focus Media Group, Pareto,
+**Six of ten, and four buildings with no box.** Focus Media Group, Pareto,
 Trinity Energy Group and Ultimate Windows are customers with no premises in
-this world, and Blockhouse, Chester, Happy Harrys, Mettara and Apeiron Media
+this world, and Blockhouse, Chester, Happy Harrys and Apeiron Media
 are premises that are not customers. Both lists are honest and neither is a
 gap to fill: a mailbox has to stand outside something, and a building nobody
 raises tickets against has nothing to say.

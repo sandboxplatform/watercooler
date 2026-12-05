@@ -15,10 +15,6 @@ import { FIXTURES, FIXTURE_ART, type FixtureId, type FixtureSpec } from "@/lib/f
  * hang the signs, float a prompt when the player is close, emit the panel's
  * open event, and know which panels are open so the character stands still
  * under them.
- *
- * Only the fixtures in the tiles. The one that is a person — Doc — moves,
- * so his prompt comes off the roster rather than the map: see
- * `systems/TalkTo`.
  */
 
 /** The art stands with the room's other props. */
@@ -76,13 +72,7 @@ export class FixtureManager {
    */
   place(pois: POIDef[], room: string | null = null) {
     this.placed = FIXTURES.map((spec) => {
-      // A fixture anchored to a person is in the registry for its panel
-      // rather than for its place: nothing on the map is it, and where
-      // they are standing is the roster's to say from one frame to the
-      // next. `systems/TalkTo` is what follows those; this is the half
-      // that reads the tiles, so it leaves them with no zones, which is
-      // enough to keep them out of the prompts and out of `update`.
-      const found = spec.match ? pois.filter((poi) => spec.match!.test(poi.name)) : [];
+      const found = pois.filter((poi) => spec.match.test(poi.name));
       // Every match, or only the first: a lobby hangs several boards and
       // they all open the one shared canvas; there is one cauldron.
       const zones = (spec.many ? found : found.slice(0, 1)).map((poi) => ({

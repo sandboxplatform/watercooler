@@ -6,9 +6,8 @@
  * needs to know which building is a customer's, which is
  * `lib/world/mailboxes.ts` and ships in the browser's bundle; this is the
  * other half — the Zoho account ids and the email domains their people
- * write in from — and it stays here, exactly as the id of Doc's Mettara
- * conversation does. Nothing downstream of it sends an address anywhere: a
- * mailbox's bubble is a number.
+ * write in from — and it stays here. Nothing downstream of it sends an
+ * address anywhere: a mailbox's bubble is a number.
  *
  * Pure. No fetching, no credentials and no clock, so the attribution can be
  * checked without a network or a Zoho account — which matters here for the

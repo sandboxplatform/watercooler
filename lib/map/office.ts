@@ -131,7 +131,7 @@ export const STANDABLE: readonly number[] = [WALLS.floor, WALLS.topShadow];
  * A game is a *game*, not a machine: the ping pong table and the pinball
  * machine are one apiece, and each of the arcade's games is a cabinet of
  * its own standing in some other building's corner. So "Sandbox ERP has
- * pinball" and "Mettara has Breakout" are the same kind of statement, and
+ * pinball" and "Homestar Operations has Breakout" are the same kind of statement, and
  * two buildings claiming one game is a thing the tenant list can be held
  * to (see `lib/world/__tests__/tenants.test.ts`).
  */

@@ -21,15 +21,7 @@ import type { Game, OfficeOptions } from "../map/office";
 import { roomsForBoards } from "../map/floor";
 import { VOLCANO_ROOM_SLUG } from "../rooms";
 
-export type OrgStyle =
-  | "castle"
-  | "office"
-  | "supply"
-  | "blocks"
-  | "shop"
-  | "campus"
-  | "lab"
-  | "irish";
+export type OrgStyle = "castle" | "office" | "supply" | "blocks" | "shop" | "campus" | "irish";
 
 export interface Organisation {
   slug: string;
@@ -53,9 +45,6 @@ export const ORGANISATIONS: readonly Organisation[] = [
   { slug: "maccallum", name: "MacCallum", tagline: "Building Supply", style: "shop" },
   { slug: "happy-harrys", name: "Happy Harrys", tagline: "Building Supply", style: "shop" },
   { slug: "homestar", name: "Homestar", tagline: "Business Campus", style: "campus", campus: true },
-  // Out of the way, past the trees at the far end of the south road: the
-  // science lab that makes the whole world possible.
-  { slug: "mettara", name: "Mettara", tagline: "Science Lab", style: "lab" },
   // Across the water: the island, reached by the ferry from the dock at
   // the bottom of the map. Its "campus" is the island itself.
   {
@@ -251,7 +240,13 @@ export const TENANTS: readonly Tenant[] = [
   ...westStore("happy-harrys"),
   lobby("homestar-sales", "homestar", { location: "Sales", kind: "office" }),
   lobby("homestar-finance", "homestar", { location: "Finance", kind: "office" }),
-  lobby("homestar-operations", "homestar", { location: "Operations", kind: "office" }),
+  // Operations keeps the arcade's Breakout cabinet: a wall to clear and
+  // capsules to catch is as close as the arcade gets to a day's work.
+  lobby("homestar-operations", "homestar", {
+    location: "Operations",
+    kind: "office",
+    game: "breakout",
+  }),
   lobby("homestar-store", "homestar", { location: "Building Supply", kind: "store" }),
   // Behind the campus's store, so it carries the store's name too.
   lobby("homestar-warehouse", "homestar", {
@@ -259,9 +254,6 @@ export const TENANTS: readonly Tenant[] = [
     kind: "warehouse",
   }),
   lobby("homestar-field-crew", "homestar", { location: "Field Crew", kind: "garage" }),
-  // The lab's cabinet is Breakout: a wall to clear and capsules to catch is
-  // as close as the arcade gets to an experiment.
-  lobby("mettara", "mettara", { game: "breakout" }),
   // The one house on the island: a lobby with floors, laid out like Castle
   // Atlantic's. "office" is what makes it a building on its island the way
   // a department is on a campus.
@@ -705,16 +697,6 @@ export const BUILDINGS: readonly Building[] = [
     TILE * 1.5,
     intoLobby("chester-store"),
     "world-supply",
-  ),
-  // South-west, off the south road behind the trees: the lab.
-  placeBuilding(
-    "mettara",
-    TOWN_LEFT + TILE * 1,
-    TILE * 21,
-    6 * TILE,
-    TILE,
-    intoLobby("mettara"),
-    "world-lab",
   ),
   // East: the Homestar campus gate.
   placeBuilding(

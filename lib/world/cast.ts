@@ -207,11 +207,11 @@ export const CAST: readonly CastMember[] = [
     name: "Yash",
     kind: "resident",
     role: "Research",
-    org: "mettara",
+    org: "castle-atlantic",
     spriteKey: "character_yash",
     art: art("Yash"),
     backstory:
-      "Attends the lab wearing a lanyard from a conference nobody else went to and carrying " +
+      "Attends Castle Atlantic wearing a lanyard from a conference nobody else went to and carrying " +
       "a fountain drink roughly the size of his own head. Shares a wall with Yoshi, and a " +
       "code snippet that neither of them will claim to have written.",
   },
@@ -253,7 +253,7 @@ export const CAST: readonly CastMember[] = [
       "Lab coat, headset, goggles pushed up on his forehead, permanently one thumb away " +
       "from a fix. He works the Support room on the third floor — the queue on the wall " +
       "beside him is his — and takes his breaks by going all the way outside to stand on " +
-      "the plaza. Keeps announcing that he is about to be hooked up to Mettara.",
+      "the plaza. Asks everybody whether they have tried turning it off and on again.",
   },
   {
     id: "michael",

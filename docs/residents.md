@@ -57,7 +57,7 @@ map**, which is the one thing that walk exists to prevent:
 | ---------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `goIfAtTheDoor`  | An empty course meant "arrived"                                                        | Asks where they are standing. A course is dropped for other reasons than getting there                               |
 | A leaver held up | `holdOn` dropped the course and `walk` skipped `aim` for a leaver, so they stood still | A step aside, then the way to the door planned again from where they now stand                                       |
-| `LEAVE_WALK_MS`  | 30s, and Yash's walk home is 35                                                        | 90s. It is a backstop for somebody who _cannot_ get there, and shorter than the longest honest walk it is a deadline |
+| `LEAVE_WALK_MS`  | 30s, and Yash's walk home to the old lab was 35                                        | 90s. It is a backstop for somebody who _cannot_ get there, and shorter than the longest honest walk it is a deadline |
 
 The middle one is the interesting one. A route is planned over the map's
 solids and a person is not one, so the way to the door is the same way
@@ -359,16 +359,6 @@ it Support. His post and the band he paces are `opsSupportPost` in
 corridor carries him with it. He also has `lines`, the only resident who
 does: he remarks on arriving, and which of the two depends on whether he is
 at the post or out on the map.
-
-**Somebody talking to him stops his day.** While anybody beside him has his
-conversation open, `tick` neither walks him nor moves him on, turns him to
-face them, and pushes every deadline he has on by the tick — the stay, the
-pause, and `leaveBy`, which would otherwise expire under him and put him
-indoors from the middle of the map. Who counts is the host's
-`talking`, answered by the socket; why, and the rules, are under Doc in
-[fixtures](fixtures.md). The rule is the simulation's rather than Doc's,
-so `residents.test.ts` holds Yoshi to the walk-to-the-door half of it: Doc
-has no door on the map.
 
 The help desk counter in the lobby is still there and nobody works it. Four
 tiles of counter with somebody's work all over it, down in the wide bottom

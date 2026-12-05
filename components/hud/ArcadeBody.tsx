@@ -51,7 +51,7 @@ function padInput(): Pick<ArcadeInput, "up" | "down" | "left" | "right" | "actio
  *
  * Which game is the building's — `arcadeGameIn` reads it off the room —
  * and there is no menu, because a game exists in exactly one lobby in the
- * world. Walking up to Mettara's cabinet is Breakout; the island's is Oak
+ * world. Walking up to Homestar Operations' cabinet is Breakout; the island's is Oak
  * Island. So Escape leaves, the way it does from every other panel, and
  * the high score table is that one game's for that one room.
  *

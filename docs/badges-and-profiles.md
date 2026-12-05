@@ -142,7 +142,7 @@ in through every one of their doors. A badge for a place the catalogue
 already sends you is a second badge for the same afternoon.
 
 **`mark` is the set behind the counting badges.** `badge_marks` holds one
-row per distinct thing done — `org:mettara`, `machine:pinball`,
+row per distinct thing done — `org:chester`, `machine:pinball`,
 `met:michael`, `kind:warehouse` — and the badge is granted when the count
 under a prefix reaches the target. A set rather than a counter because
 every one of these asks "have they done each of these", so two visits to

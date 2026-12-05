@@ -234,7 +234,6 @@ const PLACES: readonly { x: number; y: number }[] = [
   front("castle-atlantic"),
   front("sandbox-erp"),
   front("homestar"),
-  front("mettara"),
   // The plaza, by the fountain, where the residents stand when they are out.
   OUTSIDE_SPOT,
   // Along the north promenade: the ends, the three avenue junctions, and the

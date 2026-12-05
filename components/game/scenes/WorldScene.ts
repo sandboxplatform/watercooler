@@ -51,7 +51,6 @@ const SIGN_Y: Record<string, number> = {
   "world-supply": 92,
   "world-blocks": 169,
   "world-campus": 199,
-  "world-lab": 159,
   // The four shops along the west road are one drawing with four sets of
   // colours in it (`shop()` in `scripts/make-world-art.mjs`), so the board
   // is at the same height on every one of them — which is the argument for
@@ -98,7 +97,6 @@ export class WorldScene extends OutdoorScene<WorldSceneData> {
     this.load.image("world-supply", asset("/sprites/world/building_supply.png"));
     this.load.image("world-blocks", asset("/sprites/world/building_blocks.png"));
     this.load.image("world-campus", asset("/sprites/world/building_campus.png"));
-    this.load.image("world-lab", asset("/sprites/world/building_lab.png"));
     for (const slug of SHOPS) {
       this.load.image(`world-${slug}`, asset(`/sprites/world/building_${slug}.png`));
     }

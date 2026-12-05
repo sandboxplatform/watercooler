@@ -37,7 +37,6 @@ describe("organisations and their lobbies", () => {
       "MacCallum",
       "Happy Harrys",
       "Homestar",
-      "Mettara",
       "Apeiron Media",
     ]);
   });
@@ -121,14 +120,14 @@ describe("the games in the lobbies", () => {
     // How the cabinet knows what it is: the panel is mounted in every room
     // and asks by slug, since there is no menu to pick from any more.
     expect(lobbyGame("sandbox-erp")).toBe("pinball");
-    expect(lobbyGame("mettara")).toBe("breakout");
-    expect(arcadeGameIn("mettara")).toBe("breakout");
+    expect(lobbyGame("homestar-operations")).toBe("breakout");
+    expect(arcadeGameIn("homestar-operations")).toBe("breakout");
     expect(arcadeGameIn("apeiron-media")).toBe("oak-island");
     // The other two machines are their own panels, not cabinets.
     expect(arcadeGameIn("castle-atlantic")).toBeNull();
     expect(arcadeGameIn("sandbox-erp")).toBeNull();
     // A floor above a lobby, a room with nothing in it, nowhere at all.
-    expect(arcadeGameIn("mettara-floor-2")).toBeNull();
+    expect(arcadeGameIn("homestar-operations-floor-2")).toBeNull();
     expect(lobbyGame("chester-store")).toBeNull();
     expect(lobbyGame("local")).toBeNull();
     expect(lobbyGame(null)).toBeNull();

@@ -440,7 +440,7 @@ const PLACED: readonly PlacedProp[] = [
   //
   // Three blocks, the width of the shops above them: from where the meadow
   // stops to the first crossing, between the two crossings, and from the
-  // second to the lab. Everything west of the first is meadow.
+  // second to the clearing. Everything west of the first is meadow.
   { kind: "tree", x: 1072, y: 2450 },
   { kind: "tree", x: 1312, y: 2620 },
   { kind: "tree", x: 1012, y: 2780 },
@@ -564,8 +564,8 @@ const PLACED: readonly PlacedProp[] = [
     { kind: "planter", x: CENTRE_X + 1100, y: 950 },
     { kind: "tree", x: CENTRE_X + 816, y: 1160 },
     { kind: "tree", x: CENTRE_X + 1382, y: 950 },
-    // The lab stands back among trees, at the far end of the town's own
-    // south road — which is no longer the far end of the map.
+    // A clearing among trees at the far end of the town's own south road,
+    // lamps and all, where the lab stood: another plot for whoever is next.
     ...townWest([
       ...treeLine(990, [80, 210, 330]),
       { kind: "tree", x: 520, y: 1120 },

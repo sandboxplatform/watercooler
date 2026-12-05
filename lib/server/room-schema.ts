@@ -262,4 +262,15 @@ export const MIGRATIONS: readonly Migration[] = [
       db.exec("DROP TABLE IF EXISTS seats");
     },
   },
+  {
+    name: "forget the lab",
+    up: (db) => {
+      // Mettara's lab came off the map, and a visit to it was a mark under
+      // `org:` — which is counted against how many organisations there are
+      // now. Left in, it would stand in for a building somebody has not yet
+      // walked into, one short of the badge for having seen them all.
+      // Anybody already holding that badge keeps it: they earned it.
+      db.exec("DELETE FROM badge_marks WHERE mark = 'org:mettara'");
+    },
+  },
 ];

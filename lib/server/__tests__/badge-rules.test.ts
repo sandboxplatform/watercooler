@@ -100,7 +100,7 @@ describe("turning up", () => {
   });
 
   it("reads a floor as a lift ride, and the third one as Operations", () => {
-    const first = codes(rules.onArrival(coop, floorRoomSlug("mettara", 1), noon()));
+    const first = codes(rules.onArrival(coop, floorRoomSlug("castle-atlantic", 1), noon()));
     expect(first).toContain("going-up");
     expect(first).not.toContain("third-floor");
     expect(codes(rules.onArrival(coop, floorRoomSlug("sandbox-erp", 3), noon()))).toContain(

@@ -42,7 +42,7 @@ arbitrary in this codebase is written down there with the bug that caused it.
 | [residents](docs/residents.md)                     | `ResidentSimulation`, wandering, routes, Michael                            |
 | [camera-and-movement](docs/camera-and-movement.md) | Zoom limits, pinch, sprinting, facing                                       |
 | [games](docs/games.md)                             | The lobby machines, the basketball court, the eggs                          |
-| [fixtures](docs/fixtures.md)                       | `lib/fixtures.ts`, `usePanel`, lazy panels, Doc and Mettara                 |
+| [fixtures](docs/fixtures.md)                       | `lib/fixtures.ts`, `usePanel`, lazy panels                                  |
 | [integrations](docs/integrations.md)               | The customer mailboxes on the world map                                     |
 | [storage](docs/storage.md)                         | The room store, migrations, the test database                               |
 | [conventions](docs/conventions.md)                 | The HUD type scale and in-world lettering, in full                          |
@@ -177,8 +177,7 @@ One line each; the doc beside each says why.
 - **`NEXT_PUBLIC_*` is build time.** The TURN variables are build arguments to
   the image; setting them on a running service does nothing.
 - **The CSP must name** every ICE server (`connect-src`, from
-  `lib/voice/ice.ts`) and Mettara (`frame-src`, from `lib/mettara.ts`). A
-  server it does not name is dropped without a word.
+  `lib/voice/ice.ts`). A server it does not name is dropped without a word.
 - **The Dockerfile's runtime stage copies a named file list.** A new runtime
   file has to be named there, and a deleted one taken out;
   `runtime-image.test.ts` checks both.
@@ -200,7 +199,7 @@ One line each; the doc beside each says why.
 ## Layout
 
 ```
-app/                    App Router pages + API routes (badges, characters, eggs, me, mettara, room, trello, zoho, auth)
+app/                    App Router pages + API routes (badges, characters, eggs, me, room, trello, zoho, auth)
 components/
   game/
     PhaserGame.tsx      dynamic import, ssr:false; resize taken up on PRE_STEP
@@ -292,10 +291,6 @@ says `// @vitest-environment jsdom` on its first line.
 | `ZOHO_PULSE_STATUSES`                                                                             | `New,Queue,In Progress`    | The three standing statuses on Support's wall, in the order they hang    |
 | `ZOHO_OPEN_STATUSES`                                                                              | `ZOHO_PULSE_STATUSES`      | What "open" means to the mailboxes on the world map                      |
 | `ZOHO_TIMEZONE`                                                                                   | asked of the desk          | Which clock "today" runs on; otherwise the org's, else its agents'       |
-| `METTARA_DOC_CHAT_URL`                                                                            | —                          | Doc's conversation: `https://app.mettara.ai/embed/convo/<id>`            |
-| `METTARA_DOC_EMBED_ID`                                                                            | —                          | The `eid` stamped on that URL; Doc is mute without both                  |
-| `METTARA_WORKSPACE_ID` / `METTARA_API_SECRET`                                                     | —                          | Signs Doc's embed tokens; without both, Doc has nothing to say to anyone |
-| `METTARA_EMAIL_COOP` / `_ROB` / `_ANDREW`                                                         | —                          | The address each one's Mettara account is under; Doc is mute without it  |
 | `AUTH_SECRET`, `AUTH_GOOGLE_*`, `AUTH_MICROSOFT_ENTRA_ID_*`                                       | —                          | Auth.js sign-in; off when absent                                         |
 | `NEXT_PUBLIC_TURN_URL` / `_USERNAME` / `_CREDENTIAL`                                              | —                          | TURN relay for voice behind strict NAT; **build time**, not run time     |
 | `CSP_CONNECT_SRC`                                                                                 | —                          | Extra `connect-src` origins                                              |

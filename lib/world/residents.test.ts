@@ -20,8 +20,6 @@ import {
   worldWanderSpots,
 } from "./residents";
 import { parseFloorRoomSlug, roomFromLocation } from "../rooms";
-import { fixture } from "../fixtures";
-import { residentPresenceId } from "../presence-types";
 import { CUTOUT, TILE, WIDTH } from "../map/office";
 import {
   HEIGHT as FLOOR_ROWS,
@@ -80,13 +78,12 @@ describe("the residents", () => {
     }
   });
 
-  it("are Yoshi at Castle Atlantic, Bud and Doc at Sandbox ERP, Yash at Mettara, Steve at Chester, Mark at Homestar", () => {
+  it("are Yoshi and Yash at Castle Atlantic, Bud and Doc at Sandbox ERP, Steve at Chester, Mark at Homestar", () => {
     const names = (org: string) => residentsOf(org).map((r) => r.name);
-    expect(names("castle-atlantic")).toEqual(["Yoshi"]);
+    expect(names("castle-atlantic")).toEqual(["Yoshi", "Yash"]);
     // Sara worked here until she was given a code of her own: she is a
     // person now, so she walks in rather than being walked about.
     expect(names("sandbox-erp")).toEqual(["Bud", "Doc"]);
-    expect(names("mettara")).toEqual(["Yash"]);
     expect(names("chester")).toEqual(["Steve"]);
     expect(names("homestar")).toEqual(["Mark"]);
     expect(names("blockhouse")).toEqual([]);
@@ -276,7 +273,7 @@ describe("working a station", () => {
   /** Two lines, one for each end of a two-place routine. */
   it("gives him something to say at each end of the day", () => {
     expect(doc.lines).toEqual({
-      onDuty: "I'm about to be hooked up to Mettara!",
+      onDuty: "Have you tried turning it off and on again?",
       away: "I just needed some fresh air!",
     });
     expect(RESIDENTS.filter((r) => r.lines).map((r) => r.name)).toEqual(["Doc"]);
@@ -505,25 +502,5 @@ describe("the routine", () => {
     for (const [i, spot] of worldWanderSpots().entries()) {
       expect(clearToStand(spot), `spot ${i} at ${spot.x},${spot.y}`).toBe(true);
     }
-  });
-});
-
-/**
- * A fixture anchored to a person finds them by the id their roster entry
- * carries, which is a string in two files that have no reason to be read
- * together. Rename the resident and the prompt does not break — it simply
- * never appears, over a character standing right there.
- */
-describe("the resident you can walk up to and talk to", () => {
-  it("anchors Doc's conversation to Doc", () => {
-    const spec = fixture("doc-chat");
-    expect(spec.person).toBeTruthy();
-    const who = RESIDENTS.find((r) => residentPresenceId(r.id) === spec.person);
-    expect(who?.id, `nobody in the cast is ${spec.person}`).toBe("doc");
-  });
-
-  it("names him in the prompt, since a prompt over a person is about them", () => {
-    const doc = residentById("doc")!;
-    expect(fixture("doc-chat").prompt).toContain(doc.name);
   });
 });
